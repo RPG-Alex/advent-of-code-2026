@@ -14,7 +14,7 @@ fn part_1() -> i64 {
     let _ = file
         .expect("failed to read file")
         .read_to_string(&mut content);
-    let mut total: i64 = 0;
+
     let _ = test_input();
     let mut vals: HashMap<i64, i64> = HashMap::new(); // key id, val num times seen
     for row in content.lines() {
@@ -25,18 +25,28 @@ fn part_1() -> i64 {
     let mut entries: Vec<_> = vals.iter().collect();
     entries.sort_unstable_by_key(|(_, value)| Reverse(**value));
 
-    total = entries.into_iter().take(3).map(|(key, _)| *key).product::<i64>();
+    let total = entries.into_iter().take(3).map(|(key, _)| *key).product::<i64>();
 
     total
 }
 
 fn part_2() -> i64 {
-    let file = File::open("inputs/day1_1");
+    let file = File::open("inputs/day1_2");
     let mut content = String::new();
     let _ = file
         .expect("failed to read file")
         .read_to_string(&mut content);
-    let mut total: i64 = 0;
+    let _ = test_input();
+    let mut vals: HashMap<i64, i64> = HashMap::new(); // key id, val num times seen
+    for row in content.lines() {
+        let key = row.parse::<i64>().unwrap();
+        *vals.entry(key).or_insert(0) += 1;
+    }
+    
+    let mut entries: Vec<_> = vals.iter().collect();
+    entries.sort_unstable_by_key(|(_, value)| **value);
+
+    let total = entries.into_iter().take(3).map(|(key, _)| *key).product::<i64>();
 
     total
 }
