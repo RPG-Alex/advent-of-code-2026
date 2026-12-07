@@ -24,10 +24,8 @@ fn part_1() -> i64 {
     
     let mut entries: Vec<_> = vals.iter().collect();
     entries.sort_unstable_by_key(|(_, value)| Reverse(**value));
-    let keys: Vec<i64> = entries.into_iter().take(3).map(|(key, _)| *key).collect();
-    for key in keys.iter() {
-        total *= key;
-    }
+
+    entries.into_iter().take(3).map(|(key, _)| *key).product::<i64>();
 
     total
 }
