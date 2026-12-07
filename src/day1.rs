@@ -21,11 +21,15 @@ fn part_1() -> i64 {
         let key = row.parse::<i64>().unwrap();
         *vals.entry(key).or_insert(0) += 1;
     }
-    
+
     let mut entries: Vec<_> = vals.iter().collect();
     entries.sort_unstable_by_key(|(_, value)| Reverse(**value));
 
-    let total = entries.into_iter().take(3).map(|(key, _)| *key).product::<i64>();
+    let total = entries
+        .into_iter()
+        .take(3)
+        .map(|(key, _)| *key)
+        .product::<i64>();
 
     total
 }
@@ -42,17 +46,21 @@ fn part_2() -> i64 {
         let key = row.parse::<i64>().unwrap();
         *vals.entry(key).or_insert(0) += 1;
     }
-    
+
     let mut entries: Vec<_> = vals.iter().collect();
     entries.sort_unstable_by_key(|(_, value)| **value);
 
-    let total = entries.into_iter().take(3).map(|(key, _)| *key).product::<i64>();
+    let total = entries
+        .into_iter()
+        .take(3)
+        .map(|(key, _)| *key)
+        .product::<i64>();
 
     total
 }
 
 fn test_input() -> &'static str {
-r"57
+    r"57
 57
 55
 57
